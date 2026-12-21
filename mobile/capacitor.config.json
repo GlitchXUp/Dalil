@@ -1,0 +1,12 @@
+{
+  "appId": "app.dalil.navigator",
+  "appName": "Dalil",
+  "webDir": "www",
+  "android": {
+    "appendUserAgent": "DalilNavigator/1.0 (Android map app)",
+    "backgroundColor": "#0D0F12"
+  },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css", "style": "DARK" }
+  }
+}

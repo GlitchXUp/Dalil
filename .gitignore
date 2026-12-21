@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Build output (published as release downloads, not kept in the repo)
+build/
+dist/
+*.apk
+*.zip
+
+# Your own data
+offline_tiles/
+dalil.ini
+saved_places.json
+
+# Editor / assistant settings
+.claude/
+.vscode/
+.idea/
+
+# Signing keys never go in the repo
+*.jks
+*.keystore
+keystore.properties
