@@ -216,9 +216,11 @@ function circle(lon, lat, r) {
   for (let i = 0; i <= 48; i++) { const a = i / 48 * 2 * Math.PI; ring.push([lon + Math.cos(a) * kx, lat + Math.sin(a) * ky]); }
   return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [ring] } };
 }
-let centredOnMe = false, lastFix = null;
+let centredOnMe = false, lastFix = null, lastGood = -Infinity;
 function onPosition(pos) {
-  const c = pos.coords;
+  const c = pos.coords, now = performance.now();
+  if (c.accuracy > 100 && now - lastGood < 10000) return;  // a rough guess must not replace a fresh GPS fix
+  if (c.accuracy <= 50) lastGood = now;
   let speed = c.speed ?? -1;
   if ((speed === null || speed < 0) && lastFix) {  // some phones leave speed empty: work it out
     const dt = (pos.timestamp - lastFix.t) / 1000;
@@ -245,7 +247,8 @@ function onPositionError(err) {
     : "Can't find your location. Check that Location is on.");
 }
 async function startLocation() {
-  const opts = { enableHighAccuracy: true, timeout: 20000, maximumAge: 3000 };
+  // Without `interval`, Android only sends a position once per `timeout` (every 20 s).
+  const opts = { enableHighAccuracy: true, timeout: 20000, maximumAge: 0, interval: 1000, minimumUpdateInterval: 500 };
   try {
     if (native && Plugins.Geolocation) {
       const perm = await Plugins.Geolocation.requestPermissions().catch(() => null);
@@ -608,7 +611,7 @@ function follow(fix) {
     }
     return;
   }
-  nav.off = 0;
+  nav.off = 0; nav.seen = now;
   nav.target = Math.max(nav.target, hit.s);
   const end = route.coords[route.coords.length - 1];
   if (route.length - hit.s < 25 || metresBetween(fix.lat, fix.lon, end[1], end[0]) < 30) { nav.arrive = true; nav.target = route.length; }
@@ -632,7 +635,7 @@ async function startNav() {
   el.append(s);
   const marker = new maplibregl.Marker({ element: el, rotationAlignment: "map", pitchAlignment: "map" }).setLngLat(route.coords[0]).addTo(map);
   nav = { marker, s: 0, v: 0, step: -1, pace: 0, follow: true, heading: headingAt(0), last: performance.now(), drawn: 0, told: 0, raf: 0,
-          zoom: 16.4, entering: performance.now() + 1300, live, target: 0, off: 0, rerouting: false, rerouted: 0, arrive: false };
+          zoom: 16.4, entering: performance.now() + 1300, live, target: 0, seen: performance.now(), off: 0, rerouting: false, rerouted: 0, arrive: false };
   $("banner").hidden = false; $("banner").classList.remove("arrived"); $("drive").hidden = false;
   $("pace").hidden = live; $("pace").textContent = `×${PACES[nav.pace]}`;
   if (live && me) onPosition({ coords: { latitude: me.lat, longitude: me.lon, accuracy: me.acc, speed: me.speed }, timestamp: Date.now() });
@@ -650,8 +653,11 @@ function tick(now) {
   while (k + 1 < steps.length - 1 && steps[k + 1].at <= nav.s) k++;
   const next = steps[Math.min(k + 1, steps.length - 1)], toNext = Math.max(0, next.at - nav.s);
   if (nav.live) {
-    nav.s += (nav.target - nav.s) * Math.min(1, dt * 2.5);
-    if (nav.target - nav.s < 1) nav.s = nav.target;
+    // Between fixes keep rolling at the last known speed (2 s at most), so the arrow doesn't trail the car.
+    // The extra 0.4 s cancels the delay of the smoothing itself. Never roll backwards.
+    const ahead = nav.arrive || nav.rerouting || nav.off ? 0 : nav.v * Math.min(2, (now - nav.seen) / 1000 + .4);
+    const goal = Math.min(route.length, nav.target + Math.max(0, ahead));
+    if (goal > nav.s) nav.s = goal - nav.s < .5 ? goal : nav.s + (goal - nav.s) * Math.min(1, dt * 2.5);
   } else {
     const cruise = steps[k].duration ? steps[k].distance / steps[k].duration : 10;
     const target = Math.min(Math.max(cruise, 4), next.icon === "straight" ? Infinity : 5 + toNext * .14);
