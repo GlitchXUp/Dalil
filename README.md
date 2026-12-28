@@ -8,8 +8,8 @@
 Search more than 237,000 places in English or Arabic, tap Start, and follow live directions that speak to you.<br>
 Download your city once and it keeps going without internet.</p>
 
-<p align="center"><a href="docs/dalil-showcase.mp4"><img src="docs/dalil-showcase.jpg" width="760" alt="Watch the Dalil showcase video"></a><br>
-<a href="docs/dalil-showcase.mp4"><b>▶ Watch the video</b></a> (1 min 35 s, with sound)</p>
+<p align="center"><img src="docs/dalil-preview.webp" width="760" alt="Moving preview of Dalil: search, directions, live navigation, satellite view and the PC version"><br>
+<a href="docs/dalil-showcase.mp4?raw=true"><b>▶ Download the full video</b></a> (1 min 35 s, with sound, 8 MB)</p>
 
 <p align="center"><a href="../../releases/latest"><b>⬇ Download the latest version</b></a></p>
 
