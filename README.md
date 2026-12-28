@@ -17,7 +17,7 @@ Download your city once and it keeps going without internet.</p>
 
 ## What it does
 
-- **Find places in English or Arabic:** about 285,000 places across Saudi Arabia, including cities, districts, streets, shops, cafés, mosques, fuel stations and hospitals. Search works offline.
+- **Find places in English or Arabic:** more than 237,000 places across Saudi Arabia, such as shops, cafés, mosques, fuel stations and hospitals, plus cities, districts and streets. Search works offline.
 - **Directions and live navigation:** a route from where you are, with a turn banner, arrival time and a new route if you take a wrong turn.
 - **Spoken directions in English or Arabic,** for example «بعد 300 متر، انعطف يميناً إلى طريق الملك فهد».
 - **Works without internet:** download a city's map in advance. Offline routes use the road network built into the app.
