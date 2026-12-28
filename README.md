@@ -2,8 +2,14 @@
 
 <h1 align="center">Dalil · دليل</h1>
 
-<p align="center">A dark-mode navigation app for Saudi Arabia, for Windows and Android.<br>
-Search in English or Arabic, get turn-by-turn spoken directions, and keep going without internet.</p>
+<p align="center"><b>Find your way across Saudi Arabia</b></p>
+
+<p align="center">Dalil is a free map and navigation app made for Saudi Arabia, for Android and Windows.<br>
+Search more than 237,000 places in English or Arabic, tap Start, and follow live directions that speak to you.<br>
+Download your city once and it keeps going without internet.</p>
+
+<p align="center"><a href="docs/dalil-showcase.mp4"><img src="docs/dalil-showcase.jpg" width="760" alt="Watch the Dalil showcase video"></a><br>
+<a href="docs/dalil-showcase.mp4"><b>▶ Watch the video</b></a> (1 min 35 s, with sound)</p>
 
 <p align="center"><a href="../../releases/latest"><b>⬇ Download the latest version</b></a></p>
 
