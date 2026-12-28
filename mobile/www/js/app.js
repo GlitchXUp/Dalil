@@ -522,7 +522,10 @@ function showRoute(r, keepNav = false) {
   hint("");
   if ($("sheet").dataset.view !== "route") return;  // recalculated in the background: leave the camera alone
   const b = r.coords.reduce((b, c) => b.extend(c), new maplibregl.LngLatBounds(r.coords[0], r.coords[0]));
-  requestAnimationFrame(() => requestAnimationFrame(() => map.fitBounds(b, { padding: { top: 150, bottom: sheetPx + 30, left: 40, right: 70 }, maxZoom: 16, duration: 1000, bearing: 0, pitch: 0 })));
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const p = map.getPadding();  // the map keeps the last fly-to's padding and adds ours on top, so ask only for the difference
+    map.fitBounds(b, { padding: { top: 150 - p.top, bottom: sheetPx + 30 - p.bottom, left: 40 - p.left, right: 70 - p.right }, maxZoom: 16, duration: 1000, bearing: 0, pitch: 0 });
+  }));
 }
 
 function fillRoute(r) {
