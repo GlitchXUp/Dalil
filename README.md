@@ -131,6 +131,12 @@ cd mobile; node tests/search.test.mjs; node tests/route.test.mjs; node tests/voi
 
 ---
 
+## Privacy
+
+No accounts, ads or analytics. Online maps and routes use outside services; the [Privacy Policy](PRIVACY.md) says what they receive.
+
+---
+
 ## Credits and licenses
 
 - **Code:** [MIT License](LICENSE).
