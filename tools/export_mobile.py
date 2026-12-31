@@ -91,6 +91,8 @@ def main():
 
     shutil.copyfile(ROOT / "data" / "roads.bin", OUT / "roads.bin")
     shutil.copyfile(ROOT / "assets" / "voice.js", OUT.parent / "js" / "voice.js")  # spoken directions, shared
+    if (ROOT / "assets" / "esri.key").exists():  # satellite photos, optional
+        shutil.copyfile(ROOT / "assets" / "esri.key", OUT.parent / "esri.key")
     graph = RoadGraph(ROOT / "data" / "roads.bin")
     (OUT / "highways.geojson").write_bytes(graph.highways_geojson())
     cities = {"type": "FeatureCollection", "features": [

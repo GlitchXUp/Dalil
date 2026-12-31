@@ -19,7 +19,8 @@ saved_places.json
 .vscode/
 .idea/
 
-# Signing keys never go in the repo
+# Signing keys and the Esri key never go in the repo
+esri.key
 *.jks
 *.keystore
 keystore.properties
