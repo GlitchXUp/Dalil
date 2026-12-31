@@ -127,7 +127,7 @@ cd mobile; node tests/search.test.mjs; node tests/route.test.mjs; node tests/voi
 - **Map tiles** come from [OpenFreeMap](https://openfreemap.org). It needs no key and allows in-app offline downloads of up to 3,000 tiles and 50 MB each.
 - **Online routes** use the public [OSRM](https://project-osrm.org) demo server, which is for light use. Start and end points are sent to it. If Dalil gets many users, run your own OSRM server and change `OSRM_URL` in `map_engine.py` and `mobile/www/js/router.js`. Offline routes need no server.
 - **Offline routes** use main roads down to tertiary streets. They don't know turn restrictions or live traffic.
-- **Satellite photos** come from Esri World Imagery. Esri's terms ask public apps to use a free [ArcGIS Location Platform](https://location.arcgis.com) key. Add one before wider distribution.
+- **Satellite key:** satellite photos come from Esri World Imagery. Esri's terms ask public apps to use a free [ArcGIS Location Platform](https://location.arcgis.com) key. Save yours as plain text in `assets/esri.key` (and `mobile/www/esri.key`, or run `tools/export_mobile.py` to copy it) before building. Git ignores both files. Keys last up to a year.
 
 ---
 

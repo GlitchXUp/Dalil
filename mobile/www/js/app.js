@@ -109,7 +109,7 @@ const style = () => ({
     pois: { type: "geojson", data: EMPTY }, accuracy: { type: "geojson", data: EMPTY }, saved: { type: "geojson", data: EMPTY },
     satellite: { type: "raster", tileSize: 256, maxzoom: 19,
                  tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
-                 attribution: "Imagery © Esri, Maxar, Earthstar Geographics" },
+                 attribution: 'Powered by <a href="https://www.esri.com">Esri</a> · Imagery © Esri, Maxar, Earthstar Geographics' },
   },
   layers: [
     { id: "land", type: "background", paint: { "background-color": C.bg } },
@@ -176,6 +176,14 @@ function matchDepth() {  // offline: stretch the deepest saved zoom instead of a
 // Photos from Esri World Imagery with Dalil's roads and names on top. Online only: Esri doesn't allow saving them.
 const DRAWN = ["green", "urban", "park", "water", "path", "minor", "building", "highways"];
 const ROADS = ["tertiary", "secondary", "primary", "trunk", "motorway"];
+// Your own Esri key, if this build has one (see "Satellite key" in the README). Without it the keyless address stays.
+async function useEsriKey(url) {
+  try {
+    const r = await fetch(url), key = r.ok ? (await r.text()).trim() : "";
+    if (!/^[\w.~-]{20,}$/.test(key)) return;
+    map.getSource("satellite").setTiles(["https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=" + key]);
+  } catch { /* no key in this build */ }
+}
 let satellite = localStorage.getItem("satellite") === "1";
 function setSatellite(on, quiet = false) {
   if (on && isOffline()) { if (!quiet) toast("Satellite view needs internet. It's off while Dalil is offline."); on = false; }
@@ -915,6 +923,7 @@ async function main() {
   map.on("error", e => { if (e.error && e.error.status !== 404) console.warn(String(e.error.message || e.error)); });
   const [g] = await Promise.all([Gazetteer.load("data/places.bin"), new Promise(res => map.once("load", res))]);
   gazetteer = g;
+  await useEsriKey("esri.key");
   buildChips(); addStar(); wireMap(); wireUi(); refreshSaved();
   applyMode(); watchNetwork(); startLocation(); checkArabicVoice();
   $("loading").hidden = true;
